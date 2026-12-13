@@ -33,11 +33,10 @@ function exibirResultado(dados) {
   DOM.statusBadge.className = `badge ${isDegraded ? "degraded" : "healthy"}`;
 
   DOM.statusDescription.textContent = isDegraded
-    ? "Alerta preventivo: o histórico térmico, de ciclagem e impedância indica SoH inferior a 85%. Recomenda-se inspeção e balanceamento."
-    : "Estado nominal: o banco de baterias LiFePO4 opera dentro da janela esperada de retenção de capacidade (SoH >= 85%).";
+    ? "Alerta preventivo: o histórico térmico, de ciclagem e recarga rápida indica SoH inferior a 85% no veículo elétrico. Recomenda-se inspeção do pack."
+    : "Estado nominal: o pack de baterias LiFePO4 do veículo elétrico opera dentro da janela esperada de retenção de capacidade (SoH >= 85%).";
 
-  DOM.probValue.textContent = `${pct}%`;
-  DOM.probBar.style.width = `${pct}%`;
+  DOM.probValue.textContent = `${pct}\%`; DOM.probBar.style.width = `${pct}%`;
   DOM.probBar.style.backgroundColor = isDegraded ? "#f59e0b" : "#10b981";
 }
 

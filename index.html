@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SolarStorage — Diagnóstico de Saúde de Baterias LFP</title>
+  <title>VoltGuard — Diagnóstico de Baterias LFP em Veículos Elétricos</title>
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/form.css" />
   <link rel="stylesheet" href="css/result.css" />
@@ -14,13 +14,13 @@
     <div class="brand">
       <div class="brand-logo" aria-hidden="true">⚡</div>
       <div>
-        <h2>Solar<span>Storage</span></h2>
-        <p class="nav-subtitle">Diagnóstico Preditivo de Baterias LFP (LiFePO4)</p>
+        <h2>Volt<span>Guard</span></h2>
+        <p class="nav-subtitle">Diagnóstico Preditivo de Baterias LFP (LiFePO4) em Veículos Elétricos</p>
       </div>
     </div>
     <div class="nav-actions">
-      <button type="button" class="btn-secondary" id="btnPresetHealthy">Simular LFP Saudável</button>
-      <button type="button" class="btn-secondary" id="btnPresetDegraded">Simular LFP Degradada</button>
+      <button type="button" class="btn-secondary" id="btnPresetHealthy">Simular EV Saudável</button>
+      <button type="button" class="btn-secondary" id="btnPresetDegraded">Simular EV Degradado</button>
     </div>
   </header>
 
@@ -28,11 +28,11 @@
     <section class="card-box">
       <div class="card-header">
         <div class="icon-wrapper icon-amber">⚡</div>
-        <h3>Telemetria Operacional do Banco LFP (BMS)</h3>
+        <h3>Telemetria Operacional do Pack LFP (BMS Veicular)</h3>
       </div>
       <form id="predictForm">
         <fieldset class="param-group">
-          <legend>Ciclagem, Temperatura e Impedância</legend>
+          <legend>Ciclagem, Temperatura e Impedância do Pack</legend>
           <div class="inputs-row">
             <div class="form-group"><label>Ciclos Acumulados [0–5000]<input type="number" step="1" min="0" max="5000" name="cycle_count" required /></label></div>
             <div class="form-group"><label>Temperatura Média [-30 a 90 °C]<input type="number" step="0.1" min="-30" max="90" name="battery_temp_c" required /></label></div>
@@ -40,9 +40,9 @@
           </div>
         </fieldset>
         <fieldset class="param-group">
-          <legend>Regime de Carga e Profundidade de Descarga</legend>
+          <legend>Regime de Recarga Rápida (DC) e Descarga</legend>
           <div class="inputs-row">
-            <div class="form-group"><label>Carga Rápida [0–100 %]<input type="number" step="0.5" min="0" max="100" name="fast_charge_pct" required /></label></div>
+            <div class="form-group"><label>Recarga Rápida DC [0–100 %]<input type="number" step="0.5" min="0" max="100" name="fast_charge_pct" required /></label></div>
             <div class="form-group"><label>Taxa Média C-Rate [0.01–5.0 C]<input type="number" step="0.01" min="0.01" max="5" name="avg_c_rate" required /></label></div>
             <div class="form-group"><label>Profundidade Descarga [5–100 %]<input type="number" step="0.5" min="5" max="100" name="depth_of_discharge_pct" required /></label></div>
           </div>
@@ -56,7 +56,7 @@
         <div class="icon-wrapper icon-emerald">🔋</div>
         <h3>Resultado do Diagnóstico</h3>
       </div>
-      <div id="resultPlaceholder" class="placeholder">Preencha os indicadores do BMS e execute a análise preditiva da bateria LFP.</div>
+      <div id="resultPlaceholder" class="placeholder">Preencha os indicadores do BMS veicular e execute a análise preditiva do pack LFP.</div>
       <div id="resultBox" class="result-box hidden">
         <div id="statusBadge" class="badge">SAUDÁVEL</div>
         <p id="statusDescription" class="status-desc"></p>
@@ -78,7 +78,7 @@
           <thead>
             <tr>
               <th>ID</th><th>Diagnóstico</th><th>Prob. Degradação</th><th>Ciclos</th><th>Temp. (°C)</th>
-              <th>Resistência (mOhm)</th><th>Carga Rápida (%)</th><th>C-Rate</th><th>DoD (%)</th><th>Ações</th>
+              <th>Resistência (mOhm)</th><th>Recarga Rápida (%)</th><th>C-Rate</th><th>DoD (%)</th><th>Ações</th>
             </tr>
           </thead>
           <tbody id="historyBody"></tbody>
@@ -96,7 +96,7 @@
           <div class="form-group"><label>Ciclos Acumulados [0–5000]<input type="number" step="1" min="0" max="5000" name="cycle_count" required /></label></div>
           <div class="form-group"><label>Temperatura Média [-30 a 90 °C]<input type="number" step="0.1" min="-30" max="90" name="battery_temp_c" required /></label></div>
           <div class="form-group"><label>Resistência Interna [1–250 mOhm]<input type="number" step="0.1" min="1" max="250" name="internal_resistance_mohm" required /></label></div>
-          <div class="form-group"><label>Carga Rápida [0–100 %]<input type="number" step="0.5" min="0" max="100" name="fast_charge_pct" required /></label></div>
+          <div class="form-group"><label>Recarga Rápida DC [0–100 %]<input type="number" step="0.5" min="0" max="100" name="fast_charge_pct" required /></label></div>
           <div class="form-group"><label>Taxa Média C-Rate [0.01–5.0 C]<input type="number" step="0.01" min="0.01" max="5" name="avg_c_rate" required /></label></div>
           <div class="form-group"><label>Profundidade Descarga [5–100 %]<input type="number" step="0.5" min="5" max="100" name="depth_of_discharge_pct" required /></label></div>
         </div>
