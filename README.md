@@ -57,9 +57,30 @@ Configurada em `js/config.js` (`API_BASE_URL = "http://127.0.0.1:5000/api/v1"`):
 
 ## 4. Como Executar Localmente
 
-1. Garanta que o back-end **`voltguard-backend`** esteja ativo em `http://127.0.0.1:5000` (`python app.py`).
-2. Abra `index.html` com a extensão **Live Server** do VS Code (`http://127.0.0.1:5500`) ou via `python -m http.server 5500`.
-3. Utilize os *presets* **"Simular EV Saudável"** e **"Simular EV Degradado"** no cabeçalho para testar as predições, a edição via modal (`✏️ Editar`) e a exclusão individual (`Excluir`).
+1. Garanta que o back-end **`voltguard-backend`** esteja ativo em `http://127.0.0.1:5000`:
+
+   ```bash
+   python app.py
+   ```
+
+2. Inicie o servidor do front-end (**`voltguard-frontend`**) na porta `5500` abrindo o `index.html` com a extensão **Live Server** do VS Code ou via terminal:
+
+   ```bash
+   python -m http.server 5500 --bind 127.0.0.1
+   ```
+
+   Acesse em `http://127.0.0.1:5500`.
+
+3. Teste os diagnósticos e a persistência:
+   * Use os *presets* **"Simular EV Saudável"** e **"Simular EV Degradado"** no cabeçalho para cargas rápidas.
+   * **Edite manualmente os parâmetros do pack LFP** diretamente no formulário antes de clicar em **Diagnosticar Estado de Saúde (SoH)** para validar as restrições físicas do back-end:
+     * **Ciclos Acumulados** (`0–5000`)
+     * **Temperatura Média** (`-30 a 90 °C`)
+     * **Resistência Interna** (`1–250 mOhm`)
+     * **Recarga Rápida DC** (`0–100 %`)
+     * **Taxa Média C-Rate** (`0.01–5.0 C`)
+     * **Profundidade Descarga** (`5–100 %`)
+   * Confira também a edição via modal (`✏️ Editar`) e a exclusão individual (`Excluir`) no histórico.
 ## ⚡ VoltGuard — EV Battery Health ML (Front-End)
 
 Interface web modular em **HTML5, CSS3 e JavaScript (ES6+)** para envio de telemetria operacional do BMS veicular e diagnóstico preditivo do Estado de Saúde (*State of Health* — $\text{SoH}$) de baterias **LFP ($\text{LiFePO}_4$) em Veículos Elétricos ($\text{EV}$)**.
